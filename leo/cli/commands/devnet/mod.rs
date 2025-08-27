@@ -84,7 +84,7 @@ pub struct LeoDevnet {
     pub(crate) tmux: bool,
     #[clap(long, help = "snarkOS verbosity (0-4)", default_value = "1")]
     pub(crate) verbosity: u8,
-    #[clap(long, help = "Skip confirmation prompts and proceed with the devnet startup")]
+    #[clap(short = 'y',long, help = "Skip confirmation prompts and proceed with the devnet startup")]
     pub(crate) yes: bool,
 }
 
@@ -229,11 +229,12 @@ impl LeoDevnet {
             }
         }
 
-        if !confirm("\nProceed with devnet startup?", false)? {
-            println!("❌ Devnet aborted.");
-            return Ok(());
+        if !self.yes {
+            if !confirm("\nProceed with devnet startup?", false)? {
+                println!("❌ Devnet aborted.");
+                return Ok(());
+            }
         }
-
         //───────────────────────────────────────────────────────────────────
         // 3. Resolve storage & create log dir
         //───────────────────────────────────────────────────────────────────
